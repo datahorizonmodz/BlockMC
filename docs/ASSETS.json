@@ -1,0 +1,36 @@
+{
+  "version": "0.0.1",
+  "owner": "BlockMC contributors (2026)",
+  "license": "AGPL-3.0-or-later, ../LICENSE",
+  "source": "Original editable project XML, no Mojang/Microsoft textures, no external icon library",
+  "assets": [
+    {
+      "file": "app/src/main/res/drawable/blockmc_foreground.xml",
+      "sha256": "ab50770434c4a622b1552f12dfd30d66da1ab52e5f9709e76ef34fa21d1791fe",
+      "use": "launcher foreground"
+    },
+    {
+      "file": "app/src/main/res/drawable/blockmc_icon.xml",
+      "sha256": "b5349280222e9b9bec18982d5bce111ce266b8d014ac2e45e66bd7d6f524f031",
+      "use": "inline identity and fallback thumbnail"
+    },
+    {
+      "file": "app/src/main/res/drawable/blockmc_mono.xml",
+      "sha256": "61e55b29558c51d330f3fc5b4abed63c6afb039b9222ac9636c67fda3e15dff4",
+      "use": "themed monochrome layer"
+    },
+    {
+      "file": "app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml",
+      "sha256": "765e309bf094ff97629e06eed6ee8eba5c2320cefb02f8dc362a39e32fd098be",
+      "use": "adaptive icon layer/mask"
+    },
+    {
+      "file": "app/src/main/res/mipmap-anydpi-v33/ic_launcher.xml",
+      "sha256": "366a9d5474edec802c381e279d85fd658f68fef895691eed482f297971734536",
+      "use": "adaptive icon layer/mask"
+    }
+  ],
+  "proceduralGraphics": "Color categories, markers, coordinate/grid/coverage overlays and symbols defined in Kotlin/Compose are authored for BlockMC. Theme colors are not game textures.",
+  "userProvidedData": "Imported world icons and optional locally available resource pack PNGs remain private on the device, are never uploaded, and are not distributed. Only read/use content the owner is entitled to use. Missing/unsupported packs retain original BlockMC cartographic colors.",
+  "redistribution": "Original UI assets are provided as source; AGPL and attribution notices must accompany redistribution. Public historical and private user worlds are not APK assets."
+}

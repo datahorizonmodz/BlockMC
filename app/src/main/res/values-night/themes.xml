@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.BlockMC" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#101816</item>
+        <item name="android:colorAccent">#83D4B6</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

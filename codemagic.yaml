@@ -1,0 +1,33 @@
+# Manual preparation only. No automatic triggers or publishing. Check free minutes
+# on the owner's account BEFORE manually connecting/running this workflow.
+workflows:
+  blockmc-android-debug:
+    name: BlockMC Android Debug (manual)
+    instance_type: mac_mini_m2
+    max_build_duration: 45
+    environment:
+      java: 21
+    scripts:
+      - name: Check Android SDK
+        script: |
+          set -eu
+          cd "$CM_BUILD_DIR"
+          test -n "${ANDROID_SDK_ROOT:-}"
+          printf 'sdk.dir=%s\n' "$ANDROID_SDK_ROOT" > local.properties
+          sdkmanager "platforms;android-36" "build-tools;35.0.0"
+          ./gradlew --version
+      - name: Run local unit tests
+        script: |
+          set -eu
+          cd "$CM_BUILD_DIR"
+          ./gradlew :app:testDebugUnitTest --stacktrace
+      - name: Assemble and verify debug APK
+        script: |
+          set -eu
+          cd "$CM_BUILD_DIR"
+          ./gradlew :app:assembleDebug --stacktrace
+          ./tools/verify-apk.sh app/build/outputs/apk/debug/app-debug.apk
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
+      - app/build/test-results/testDebugUnitTest/*.xml
+      - app/build/reports/tests/testDebugUnitTest/**/*
